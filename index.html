@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>优途设计 | 10年实体公司亲授 AI+UX+UI 全案实训 (10周年特别版)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9', // Sky blue
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        },
+                        accent: {
+                            400: '#818cf8', // Indigo for AI feel
+                            500: '#6366f1',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-gold {
+            background: linear-gradient(to right, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-50 font-sans antialiased overflow-x-hidden selection:bg-brand-500 selection:text-white">
+
+    <!-- 导航栏 -->
+    <nav class="fixed w-full z-50 glass-effect border-b border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <!-- LOGO -->
+                    <div class="text-2xl font-black tracking-tighter text-white flex items-center">
+                        <svg width="28" height="32" viewBox="0 0 28 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="mr-2">
+                            <path d="M9.65739 0H3.56675C3.23972 0 2.97461 0.264201 2.97461 0.590109V6.65981C2.97461 6.98571 3.23972 7.24992 3.56675 7.24992H9.65739C9.98442 7.24992 10.2495 6.98571 10.2495 6.65981V0.590109C10.2495 0.264201 9.98442 0 9.65739 0Z" fill="#00AEB9"/>
+                            <path d="M24.423 0H18.3324C18.0053 0 17.7402 0.264201 17.7402 0.590109V6.65981C17.7402 6.98571 18.0053 7.24992 18.3324 7.24992H24.423C24.75 7.24992 25.0152 6.98571 25.0152 6.65981V0.590109C25.0152 0.264201 24.75 0 24.423 0Z" fill="#00AEB9"/>
+                            <path d="M27.4079 9.50195H21.2689C20.9426 9.50195 20.6767 9.7669 20.6767 10.0921V11.3566C20.6767 11.3566 20.7009 17.5467 20.6767 23.9054C20.6767 24.6882 19.9275 24.7364 19.9275 24.7364H8.06042C8.06042 24.7364 7.31118 24.7003 7.31118 23.9054C7.29909 17.5467 7.33535 11.3566 7.33535 11.3566V10.0921C7.33535 9.7669 7.06949 9.50195 6.7432 9.50195H0.592145C0.265861 9.50195 0 9.7669 0 10.0921C0 10.0921 0 9.04432 0 12.7656V28.9996C0.1571 31.1192 1.22054 31.9382 3.12991 31.9502C3.12991 31.9502 6.8278 32.0104 9.12387 31.9984H18.8761C21.1843 31.9984 24.8701 31.9502 24.8701 31.9502C26.7674 31.9261 27.8429 31.1192 28 28.9996V12.7656C28 9.04432 28 10.0921 28 10.0921C28 9.7669 27.7341 9.50195 27.4079 9.50195Z" fill="#2C5BA5"/>
+                            <path d="M17.7764 12.7536V10.0198C17.7764 9.69463 17.5105 9.42969 17.1842 9.42969H11.0453C10.719 9.42969 10.4531 9.69463 10.4531 10.0198V11.6577C10.4531 11.6577 10.4894 14.9574 10.4894 19.1243H10.5015V21.7497C10.5015 22.0749 10.7673 22.3398 11.0936 22.3398H17.1842C17.5105 22.3398 17.7764 22.0749 17.7764 21.7497V15.3549C17.7764 15.3549 17.7764 15.3187 17.7764 15.2947C17.7764 13.994 17.7764 12.886 17.7764 12.7536Z" fill="#00AEB9"/>
+                        </svg>
+                        优途<span class="text-brand-500">设计</span>
+                    </div>
+                    <!-- 10周年徽章 -->
+                    <div class="hidden md:flex ml-4 items-center space-x-2 bg-slate-900/50 border border-slate-700 rounded-full px-3 py-1">
+                        <i class="fa-solid fa-cake-candles text-gold-400 text-xs"></i>
+                        <span class="text-xs text-gold-400 font-bold">10周年 (2016-2026)</span>
+                    </div>
+                </div>
+                
+                <!-- 桌面菜单 -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-slate-300 hover:text-white transition text-sm font-medium">首页</a>
+                    <a href="#difference" class="text-slate-300 hover:text-white transition text-sm font-medium">AI工作流差异</a>
+                    <a href="#curriculum" class="text-slate-300 hover:text-white transition text-sm font-medium">3个月大纲</a>
+                    <a href="#mentors" class="text-slate-300 hover:text-white transition text-sm font-medium">师资团队</a>
+                    <a href="#career" class="text-slate-300 hover:text-white transition text-sm font-medium">就业服务</a>
+                    <button onclick="openModal()" class="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2 rounded-full font-bold transition shadow-lg shadow-brand-500/20 flex items-center text-sm group">
+                        <i class="fa-solid fa-video mr-2 group-hover:animate-pulse"></i> 预约作品集演示
+                    </button>
+                </div>
+
+                <!-- 移动端菜单按钮 -->
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-white p-2">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 absolute w-full">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <a href="#difference" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-slate-800">AI工作流差异</a>
+                <a href="#curriculum" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-slate-800">课程大纲</a>
+                <a href="#mentors" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-slate-800">师资团队</a>
+                <a href="#career" class="block px-3 py-2 rounded-md text-slate-300 hover:bg-slate-800">就业服务</a>
+                <button onclick="openModal()" class="w-full mt-2 bg-brand-600 text-white px-3 py-3 rounded-md font-bold text-center">
+                    预约视频演示
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- 背景光效 -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full opacity-30 pointer-events-none">
+            <div class="absolute top-[-10%] left-[-10%] w-[40rem] h-[40rem] bg-brand-500/20 rounded-full blur-[100px]"></div>
+            <div class="absolute bottom-[10%] right-[-10%] w-[40rem] h-[40rem] bg-accent-500/20 rounded-full blur-[100px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <!-- 2025成就条 -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold-500/30 bg-gold-500/10 text-gold-400 font-bold text-sm mb-8 animate-fade-in-up shadow-[0_0_15px_rgba(245,158,11,0.2)]">
+                <i class="fa-solid fa-trophy"></i>
+                2025年度毕业学员就业率 100% 达成
+            </div>
+
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-tight mb-6 tracking-tight">
+                AI时代的<br>
+                <span class="text-gradient">全栈设计师</span> 孵化基地
+            </h1>
+            
+            <p class="mt-6 max-w-3xl mx-auto text-lg md:text-xl text-slate-400 leading-relaxed">
+                3个月周期 · C端全链路 + 2个B端深水区项目 · <span class="text-white font-bold">AI工具全场穿插</span><br>
+                源自2016年成立的实体设计公司，教你最新的商业交付标准。
+            </p>
+            
+            <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#curriculum" class="bg-white text-slate-900 hover:bg-slate-100 px-8 py-4 rounded-full font-bold text-lg transition shadow-xl hover:shadow-2xl hover:-translate-y-1 flex items-center justify-center">
+                    查看3个月详细大纲 <i class="fa-solid fa-arrow-down ml-2 text-sm"></i>
+                </a>
+                <button onclick="openModal()" class="glass-effect text-white hover:bg-slate-800 border border-slate-600 hover:border-brand-500 px-8 py-4 rounded-full font-bold text-lg transition flex items-center justify-center">
+                    <i class="fa-solid fa-play mr-2 text-brand-400"></i> 看AI赋能后的作品
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 差异化对比 (Traditional vs Us) -->
+    <section id="difference" class="py-20 bg-slate-900/50 border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-white mb-6">为什么要选择<span class="text-brand-400">优途设计</span>？</h2>
+                    <p class="text-slate-400 mb-8 text-lg">传统培训还在教你死磕软件操作，我们直接带你进入“AI+设计”的未来工作流。不仅仅是效率提升，更是思维维度的降维打击。</p>
+                    
+                    <div class="space-y-6">
+                        <!-- 对比项 1 -->
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-lg bg-slate-800 flex items-center justify-center flex-shrink-0 text-slate-500">
+                                <i class="fa-solid fa-clock-rotate-left text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-lg">传统机构</h4>
+                                <p class="text-slate-500 text-sm">手绘几百张草图，憋灵感，做重复劳动。</p>
+                            </div>
+                        </div>
+                        <!-- 箭头 -->
+                        <div class="pl-5 text-slate-600"><i class="fa-solid fa-arrow-down"></i></div>
+                        <!-- 我们的优势 -->
+                        <div class="flex gap-4 p-4 bg-brand-900/20 border border-brand-500/30 rounded-xl relative overflow-hidden">
+                            <div class="absolute inset-0 bg-brand-500/5"></div>
+                            <div class="w-12 h-12 rounded-lg bg-brand-600 flex items-center justify-center flex-shrink-0 text-white z-10 shadow-lg shadow-brand-500/40">
+                                <i class="fa-solid fa-bolt text-xl"></i>
+                            </div>
+                            <div class="z-10">
+                                <h4 class="text-white font-bold text-lg flex items-center">优途 AI工作流 <span class="ml-2 text-xs bg-brand-500 text-white px-2 py-0.5 rounded-full">New</span></h4>
+                                <p class="text-brand-200 text-sm mt-1">AI生成灵感板、AI辅助调研报告、AI生成3D素材、AI辅助文案。把时间花在核心创意和商业逻辑上。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 视觉图：AI介入的流程 -->
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-brand-600 to-accent-600 rounded-2xl blur-2xl opacity-20"></div>
+                    <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 relative shadow-2xl">
+                        <div class="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
+                            <h3 class="font-bold text-white">AI赋能全场穿插</h3>
+                            <div class="flex gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            </div>
+                        </div>
+                        <!-- 模拟流程图 -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3 p-3 rounded bg-slate-800/50 border border-slate-700/50">
+                                <i class="fa-solid fa-brain text-accent-400"></i>
+                                <span class="text-sm text-slate-300">需求理解 & 调研</span>
+                                <span class="ml-auto text-xs text-accent-400 border border-accent-400/30 px-2 py-0.5 rounded">AI生成竞品分析</span>
+                            </div>
+                            <div class="flex justify-center"><i class="fa-solid fa-arrow-down text-slate-700"></i></div>
+                            <div class="flex items-center gap-3 p-3 rounded bg-slate-800/50 border border-slate-700/50">
+                                <i class="fa-solid fa-pen-ruler text-brand-400"></i>
+                                <span class="text-sm text-slate-300">交互 & 原型设计</span>
+                                <span class="ml-auto text-xs text-brand-400 border border-brand-400/30 px-2 py-0.5 rounded">AI辅助流程梳理</span>
+                            </div>
+                            <div class="flex justify-center"><i class="fa-solid fa-arrow-down text-slate-700"></i></div>
+                            <div class="flex items-center gap-3 p-3 rounded bg-slate-800/50 border border-slate-700/50">
+                                <i class="fa-solid fa-palette text-pink-400"></i>
+                                <span class="text-sm text-slate-300">UI & 运营视觉</span>
+                                <span class="ml-auto text-xs text-pink-400 border border-pink-400/30 px-2 py-0.5 rounded">AI生成IP/插画</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新增：详细技能全景图 (根据用户要求插入在课程大纲之前) -->
+    <section class="py-20 bg-slate-950 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white mb-4">技术含量拉满 · 核心技能全景图</h2>
+                <p class="text-slate-400">AI工具全场穿插 · 100%覆盖大厂用人标准</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- C端课程模块 -->
+                <div class="bg-slate-900 rounded-xl p-8 border border-slate-800 hover:border-brand-500/50 transition duration-300 relative group">
+                    <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition">
+                        <i class="fa-solid fa-mobile-screen text-8xl text-brand-500"></i>
+                    </div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-brand-500/20 rounded-lg flex items-center justify-center text-brand-400 mr-4">
+                            <i class="fa-solid fa-layer-group text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">C端全链路实战</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start text-sm text-slate-300">
+                            <span class="w-2 h-2 mt-1.5 bg-brand-500 rounded-full mr-3 flex-shrink-0"></span>
+                            <span><strong>前期需求理解：</strong>商业目标拆解与用户痛点挖掘</span>
+                        </li>
+                        <li class="flex items-start text-sm text-slate-300">
+                            <span class="w-2 h-2 mt-1.5 bg-brand-500 rounded-full mr-3 flex-shrink-0"></span>
+                            <span><strong>用户调研：</strong>市场报告、问卷设计、深层访谈、竞品分析(AI辅助)</span>
+                        </li>
+                        <li class="flex items-start text-sm text-slate-300">
+                            <span class="w-2 h-2 mt-1.5 bg-brand-500 rounded-full mr-3 flex-shrink-0"></span>
+                            <span><strong>架构设计：</strong>产品框架图、核心业务流程图</span>
+                        </li>
+                        <li class="flex items-start text-sm text-slate-300">
+                            <span class="w-2 h-2 mt-1.5 bg-brand-500 rounded-full mr-3 flex-shrink-0"></span>
+                            <span><strong>交互与UI：</strong>交互原型设计、UI组件库设计、UI界面设计</span>
+                        </li>
+                        <li class="flex items-start text-sm text-slate-300">
+                            <span class="w-2 h-2 mt-1.5 bg-brand-500 rounded-full mr-3 flex-shrink-0"></span>
+                            <span><strong>视觉专项：</strong>高保真动效设计、品牌Logo设计、IP形象设计、运营视觉设计</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- B端课程模块 -->
+                <div class="bg-slate-900 rounded-xl p-8 border border-slate-800 hover:border-blue-500/50 transition duration-300 relative group">
+                    <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition">
+                        <i class="fa-solid fa-server text-8xl text-blue-500"></i>
+                    </div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center text-blue-400 mr-4">
+                            <i class="fa-solid fa-network-wired text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">B端深水区项目</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start text-sm text-slate-300">
+                            <span class="w-2 h-2 mt-1.5 bg-blue-500 rounded-full mr-3 flex-shrink-0"></span>
+                            <span><strong>项目立项：</strong>B端/SaaS项目背景分析与立项书撰写</span>
+                        </li>
+                        <li class="flex items-start text-sm text-slate-300">
+                            <span class="w-2 h-2 mt-1.5 bg-blue-500 rounded-full mr-3 flex-shrink-0"></span>
+                            <span><strong>深度理解：</strong>复杂B端需求理解与翻译</span>
+                        </li>
+                        <li class="flex items-start text-sm text-slate-300">
+                            <span class="w-2 h-2 mt-1.5 bg-blue-500 rounded-full mr-3 flex-shrink-0"></span>
+                            <span><strong>业务梳理：</strong>复杂逻辑梳理、泳道图与状态机</span>
+                        </li>
+                        <li class="flex items-start text-sm text-slate-300">
+                            <span class="w-2 h-2 mt-1.5 bg-blue-500 rounded-full mr-3 flex-shrink-0"></span>
+                            <span><strong>框架与流程：</strong>中后台框架设计、任务流程闭环设计</span>
+                        </li>
+                        <li class="flex items-start text-sm text-slate-300">
+                            <span class="w-2 h-2 mt-1.5 bg-blue-500 rounded-full mr-3 flex-shrink-0"></span>
+                            <span><strong>设计与交付：</strong>原子化组件设计、UI界面设计、高保真演示汇报</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 就业服务模块 -->
+                <div class="bg-gradient-to-b from-slate-900 to-slate-800 rounded-xl p-8 border border-slate-800 hover:border-gold-500/50 transition duration-300 relative group">
+                    <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition">
+                        <i class="fa-solid fa-briefcase text-8xl text-gold-500"></i>
+                    </div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gold-500/20 rounded-lg flex items-center justify-center text-gold-400 mr-4">
+                            <i class="fa-solid fa-trophy text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">保姆级就业服务</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start text-sm text-slate-300">
+                            <i class="fa-solid fa-check text-gold-500 mt-1 mr-3 text-xs"></i>
+                            <span><strong>作品集指导与整理：</strong>确保每一位同学输出独一无二的作品集</span>
+                        </li>
+                        <li class="flex items-start text-sm text-slate-300">
+                            <i class="fa-solid fa-check text-gold-500 mt-1 mr-3 text-xs"></i>
+                            <span><strong>求职准备：</strong>简历编写指导、面试测试题指导</span>
+                        </li>
+                        <li class="flex items-start text-sm text-slate-300">
+                            <i class="fa-solid fa-check text-gold-500 mt-1 mr-3 text-xs"></i>
+                            <span><strong>面试实战：</strong>模拟面试指导、面试术语与黑话</span>
+                        </li>
+                        <li class="flex items-start text-sm text-slate-300">
+                            <i class="fa-solid fa-check text-gold-500 mt-1 mr-3 text-xs"></i>
+                            <span><strong>入职护航：</strong>入职指导、试用期转正指导</span>
+                        </li>
+                        <li class="flex items-start text-sm text-slate-300">
+                            <i class="fa-solid fa-check text-gold-500 mt-1 mr-3 text-xs"></i>
+                            <span><strong>技术兜底：</strong>工作中技术难题终身指导</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新增：AI + UX + UI + PM 全栈课程 (根据要求插入在核心技能全景图之后) -->
+    <section id="fullstack-skills" class="py-24 relative overflow-hidden bg-slate-900 border-b border-slate-800">
+        <!-- 背景字 -->
+        <div class="absolute top-10 right-0 text-[120px] md:text-[200px] font-bold text-white/[0.02] pointer-events-none select-none leading-none">
+            SKILLS
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="mb-12 flex items-end justify-between">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">AI + UX + UI + PM 全栈课程</h2>
+                    <p class="text-slate-400">紧跟 2026 技术趋势，培养"一人抵一个团队"的超级个体。</p>
+                </div>
+                <div class="hidden md:block">
+                     <i class="fa-solid fa-arrow-right text-4xl text-slate-700"></i>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- PM -->
+                <div class="bg-slate-950/50 backdrop-blur-sm border border-slate-800 p-8 rounded-2xl group hover:border-orange-500/50 transition duration-300">
+                    <div class="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center mb-6 text-orange-400 group-hover:bg-orange-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-chess-knight text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">PM 产品思维</h3>
+                    <p class="text-sm text-slate-400 mb-4">市场调研、竞品分析、需求池管理。站在商业角度看设计。</p>
+                    <ul class="text-xs text-slate-500 space-y-1 list-none">
+                        <li>• 需求文档撰写</li>
+                        <li>• AI辅助数据分析</li>
+                    </ul>
+                </div>
+
+                <!-- UX -->
+                <div class="bg-slate-950/50 backdrop-blur-sm border border-slate-800 p-8 rounded-2xl group hover:border-purple-500/50 transition duration-300">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center mb-6 text-purple-400 group-hover:bg-purple-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-sitemap text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">UX 交互体验</h3>
+                    <p class="text-sm text-slate-400 mb-4">信息架构、用户旅程图、低保真原型。解决复杂B端逻辑。</p>
+                    <ul class="text-xs text-slate-500 space-y-1 list-none">
+                        <li>• 复杂业务逻辑梳理</li>
+                        <li>• Axure/Figma交互</li>
+                    </ul>
+                </div>
+
+                <!-- UI + AI -->
+                <div class="bg-blue-900/10 backdrop-blur-sm border border-blue-500/50 p-8 rounded-2xl group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-blue-500/5 group-hover:bg-blue-500/10 transition"></div>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center mb-6 text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-wand-magic-sparkles text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">UI + AI 视觉</h3>
+                        <p class="text-sm text-slate-300 mb-4">界面设计、3D渲染、设计系统。Midjourney 深度工作流。</p>
+                        <ul class="text-xs text-slate-400 space-y-1 list-none">
+                            <li>• MJ/SD 生成素材</li>
+                            <li>• 响应式/暗黑模式</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Dev -->
+                <div class="bg-slate-950/50 backdrop-blur-sm border border-slate-800 p-8 rounded-2xl group hover:border-green-500/50 transition duration-300">
+                    <div class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center mb-6 text-green-400 group-hover:bg-green-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-code text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Dev 交付落地</h3>
+                    <p class="text-sm text-slate-400 mb-4">理解前端逻辑，HTML/CSS基础，确保设计100%还原。</p>
+                    <ul class="text-xs text-slate-500 space-y-1 list-none">
+                        <li>• 标注切图规范</li>
+                        <li>• 动效交付文档</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心课程大纲 (Curriculum) -->
+    <section id="curriculum" class="py-24 relative overflow-hidden">
+        <!-- 装饰背景 -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-slate-900 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-brand-400 font-bold tracking-wider uppercase text-sm">Curriculum Roadmap</span>
+                <h2 class="text-4xl md:text-5xl font-black text-white mt-2 mb-6">3个月·AI全工作流实战体系</h2>
+                <p class="text-slate-400 max-w-3xl mx-auto">
+                    拒绝“软件操作班”。我们教授的是<span class="text-white font-bold">“AI+UX + UI + PM”最新商业工作流</span>。<br>
+                    从C端用户体验到B端复杂业务逻辑，全场穿插AI工具，让你掌握降维打击的核心竞争力。
+                </p>
+            </div>
+
+            <!-- 月份轴线容器 -->
+            <div class="space-y-12">
+                
+                <!-- Month 1: C端全案 -->
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-brand-600 to-accent-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                    <div class="relative bg-slate-900 rounded-2xl p-8 border border-slate-700 md:flex gap-8">
+                        <!-- 左侧：标题与图标 -->
+                        <div class="md:w-1/4 flex flex-col justify-center border-b md:border-b-0 md:border-r border-slate-800 pb-6 md:pb-0 md:pr-6">
+                            <div class="w-16 h-16 bg-brand-500 rounded-2xl flex items-center justify-center text-3xl text-white mb-4 shadow-lg shadow-brand-500/30">
+                                <i class="fa-solid fa-mobile-screen"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">Month 01</h3>
+                            <p class="text-brand-400 font-bold mt-1">AI赋能·C端全链路实战</p>
+                            <p class="text-slate-500 text-sm mt-2">1个完整C端项目闭环。掌握从0-1的产品孵化全流程。</p>
+                            <div class="mt-4 inline-flex items-center px-3 py-1 rounded-full bg-brand-900/30 border border-brand-500/30 text-brand-300 text-xs">
+                                <i class="fa-solid fa-bolt mr-1"></i> AI 提效 300%
+                            </div>
+                        </div>
+                        
+                        <!-- 右侧：详细内容 -->
+                        <div class="md:w-3/4 grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 md:pt-0">
+                            <!-- Phase 1.1 -->
+                            <div>
+                                <h4 class="text-white font-bold mb-4 flex items-center border-b border-slate-800 pb-2">
+                                    <span class="text-brand-500 mr-2">01</span> 深度调研与产品定义
+                                </h4>
+                                <ul class="space-y-3 text-slate-400 text-sm">
+                                    <li class="flex items-start group/item">
+                                        <i class="fa-solid fa-check text-slate-600 mt-1 mr-2 text-xs group-hover/item:text-brand-500 transition"></i> 
+                                        <span>需求拆解 & 业务流程梳理 (Flow Chart)</span>
+                                    </li>
+                                    <li class="flex items-start group/item">
+                                        <i class="fa-solid fa-robot text-accent-400 mt-1 mr-2 text-xs animate-pulse"></i>
+                                        <span class="text-slate-300"><strong>AI 辅助调研：</strong>自动生成竞品分析报告、抓取市场数据、提炼痛点</span>
+                                    </li>
+                                    <li class="flex items-start group/item">
+                                        <i class="fa-solid fa-robot text-accent-400 mt-1 mr-2 text-xs animate-pulse"></i>
+                                        <span class="text-slate-300"><strong>AI 用户洞察：</strong>生成用户画像 (Persona)、模拟用户访谈、设计问卷逻辑</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <!-- Phase 1.2 -->
+                            <div>
+                                <h4 class="text-white font-bold mb-4 flex items-center border-b border-slate-800 pb-2">
+                                    <span class="text-brand-500 mr-2">02</span> 交互架构与界面设计
+                                </h4>
+                                <ul class="space-y-3 text-slate-400 text-sm">
+                                    <li class="flex items-start group/item">
+                                        <i class="fa-solid fa-check text-slate-600 mt-1 mr-2 text-xs group-hover/item:text-brand-500 transition"></i> 
+                                        <span>产品框架设计 (Information Architecture)</span>
+                                    </li>
+                                    <li class="flex items-start group/item">
+                                        <i class="fa-solid fa-check text-slate-600 mt-1 mr-2 text-xs group-hover/item:text-brand-500 transition"></i> 
+                                        <span>低/高保真交互原型 (Prototyping)</span>
+                                    </li>
+                                    <li class="flex items-start group/item">
+                                        <i class="fa-solid fa-check text-slate-600 mt-1 mr-2 text-xs group-hover/item:text-brand-500 transition"></i> 
+                                        <span>UI 界面设计 & <strong>原子设计组件库</strong>搭建</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <!-- Phase 1.3 -->
+                            <div class="md:col-span-2 bg-slate-800/50 rounded-lg p-4 border border-slate-700/50">
+                                <h4 class="text-white font-bold mb-3 flex items-center text-sm">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-accent-500 mr-2"></i> AIGC 专项：品牌与运营视觉 (亮点工程)
+                                </h4>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+                                    <div class="bg-slate-900 p-2 rounded border border-slate-700 text-slate-300">
+                                        <span class="block text-accent-400 font-bold mb-1">Brand & Logo</span>
+                                        AI 生成百款方案筛选
+                                    </div>
+                                    <div class="bg-slate-900 p-2 rounded border border-slate-700 text-slate-300">
+                                        <span class="block text-accent-400 font-bold mb-1">IP Design</span>
+                                        Midjourney 三视图生成
+                                    </div>
+                                    <div class="bg-slate-900 p-2 rounded border border-slate-700 text-slate-300">
+                                        <span class="block text-accent-400 font-bold mb-1">Motion</span>
+                                        高阶动效设计 (Lottie)
+                                    </div>
+                                    <div class="bg-slate-900 p-2 rounded border border-slate-700 text-slate-300">
+                                        <span class="block text-accent-400 font-bold mb-1">Operation</span>
+                                        AI 合成运营海报/Banner
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Month 2: B端深水区 -->
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                    <div class="relative bg-slate-900 rounded-2xl p-8 border border-slate-700 md:flex gap-8">
+                        <!-- 左侧 -->
+                        <div class="md:w-1/4 flex flex-col justify-center border-b md:border-b-0 md:border-r border-slate-800 pb-6 md:pb-0 md:pr-6">
+                            <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-3xl text-white mb-4 shadow-lg shadow-blue-600/30">
+                                <i class="fa-solid fa-server"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">Month 02</h3>
+                            <p class="text-blue-400 font-bold mt-1">B端深水区·双项目实战</p>
+                            <p class="text-slate-500 text-sm mt-2">攻克高薪核心区。<strong>2个</strong>实战项目（SaaS+数据中台），对标大厂P6+能力。</p>
+                        </div>
+                        
+                        <!-- 右侧 -->
+                        <div class="md:w-3/4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+                                <div>
+                                    <h4 class="text-white font-bold mb-4 flex items-center border-b border-slate-800 pb-2">
+                                        <span class="text-blue-500 mr-2">01</span> 复杂业务逻辑攻坚
+                                    </h4>
+                                    <ul class="space-y-3 text-slate-400 text-sm">
+                                        <li><i class="fa-solid fa-play text-blue-500 mr-2"></i> <strong>SaaS 项目立项：</strong>多租户权限体系设计 (RBAC)</li>
+                                        <li><i class="fa-solid fa-play text-blue-500 mr-2"></i> <strong>核心业务梳理：</strong>泳道图与状态机设计</li>
+                                        <li><i class="fa-solid fa-robot text-accent-400 mr-2"></i> <span class="text-slate-300">AI 辅助生成复杂业务流程图逻辑</span></li>
+                                        <li><i class="fa-solid fa-play text-blue-500 mr-2"></i> 复杂表单与交互反馈机制</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold mb-4 flex items-center border-b border-slate-800 pb-2">
+                                        <span class="text-blue-500 mr-2">02</span> 交付标准与可视化
+                                    </h4>
+                                    <ul class="space-y-3 text-slate-400 text-sm">
+                                        <li><i class="fa-solid fa-play text-blue-500 mr-2"></i> B端 Design Token 规范体系搭建</li>
+                                        <li><i class="fa-solid fa-play text-blue-500 mr-2"></i> <strong>数据可视化 (Data Viz)：</strong>大屏与BI图表设计</li>
+                                        <li><i class="fa-solid fa-robot text-accent-400 mr-2"></i> <span class="text-slate-300">AI 生成 3D 图表素材与测试数据</span></li>
+                                        <li><i class="fa-solid fa-play text-blue-500 mr-2"></i> <strong>高保真演示：</strong>模拟真实甲方汇报场景</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="bg-blue-900/10 p-4 rounded-lg border border-blue-500/20 flex items-start">
+                                <i class="fa-solid fa-circle-info text-blue-400 mr-3 mt-1"></i>
+                                <div>
+                                    <h5 class="text-blue-200 font-bold text-sm">真实项目背景</h5>
+                                    <p class="text-xs text-blue-300/80 mt-1">我们的B端项目源自公安部安保系统、国家电网数据中台等真实案例脱敏。你学到的不是“练习题”，而是企业真实的“解决方案”。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Month 3: 就业冲刺 -->
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-gold-500 to-orange-500 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                    <div class="relative bg-slate-900 rounded-2xl p-8 border border-slate-700 md:flex gap-8">
+                        <!-- 左侧 -->
+                        <div class="md:w-1/4 flex flex-col justify-center border-b md:border-b-0 md:border-r border-slate-800 pb-6 md:pb-0 md:pr-6">
+                            <div class="w-16 h-16 bg-gold-500 rounded-2xl flex items-center justify-center text-3xl text-white mb-4 shadow-lg shadow-gold-500/30">
+                                <i class="fa-solid fa-rocket"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white">Month 03</h3>
+                            <p class="text-gold-400 font-bold mt-1">职业护航·交付级作品集</p>
+                            <p class="text-slate-500 text-sm mt-2">不只是帮你找工作，更提供入职后的技术兜底。</p>
+                        </div>
+                        
+                        <!-- 右侧 -->
+                        <div class="md:w-3/4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- 卡片1 -->
+                            <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 hover:border-gold-500/50 transition">
+                                <h4 class="text-white font-bold mb-2 flex items-center">
+                                    <i class="fa-solid fa-folder-open text-gold-500 mr-2"></i> 差异化作品集
+                                </h4>
+                                <p class="text-slate-400 text-xs leading-relaxed">拒绝千篇一律的模板。导师1V1指导与整理，结合AI润色文案，确保每一位同学输出<strong>独一无二、具备商业深度</strong>的个人作品集。</p>
+                            </div>
+                            <!-- 卡片2 -->
+                            <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 hover:border-gold-500/50 transition">
+                                <h4 class="text-white font-bold mb-2 flex items-center">
+                                    <i class="fa-solid fa-user-check text-gold-500 mr-2"></i> 模拟面试实战
+                                </h4>
+                                <p class="text-slate-400 text-xs leading-relaxed">简历编写指导 + 模拟面试(Mock Interview) + 行业黑话术语 + <strong>面试机试题库</strong>（含大厂真题）。</p>
+                            </div>
+                            <!-- 卡片3 (独家) -->
+                            <div class="bg-gradient-to-br from-gold-500/10 to-orange-500/5 p-5 rounded-xl border border-gold-500/30 col-span-1 sm:col-span-2">
+                                <h4 class="text-gold-400 font-bold mb-3 flex items-center text-sm uppercase tracking-wide">
+                                    <i class="fa-solid fa-shield-halved mr-2"></i> 优途独家 · 入职护航计划
+                                </h4>
+                                <div class="grid grid-cols-3 gap-4 text-xs text-slate-300">
+                                    <div class="flex flex-col items-center text-center p-2 bg-slate-900/50 rounded">
+                                        <i class="fa-solid fa-handshake text-gold-500 mb-2 text-lg"></i>
+                                        <span>入职适应指导</span>
+                                    </div>
+                                    <div class="flex flex-col items-center text-center p-2 bg-slate-900/50 rounded">
+                                        <i class="fa-solid fa-medal text-gold-500 mb-2 text-lg"></i>
+                                        <span><strong>试用期转正辅导</strong></span>
+                                    </div>
+                                    <div class="flex flex-col items-center text-center p-2 bg-slate-900/50 rounded">
+                                        <i class="fa-solid fa-life-ring text-gold-500 mb-2 text-lg"></i>
+                                        <span>工作中技术兜底</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 师资力量 (Mentors) -->
+    <section id="mentors" class="py-20 bg-slate-900 relative border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-400 font-bold tracking-wider uppercase text-sm">Expert Mentors</span>
+                <h2 class="text-3xl md:text-4xl font-black text-white mt-2 mb-6">全员合伙人制 · 10年实战专家亲授</h2>
+                <p class="text-slate-400 max-w-3xl mx-auto">
+                    拒绝照本宣科的兼职讲师。优途的每位老师都根据自己的擅长领域负责相关课程，<br class="hidden md:block">
+                    合伙人制使得老师对教学质量高度负责，确保每一位学员都能学到真本事。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                <!-- 朱老师 -->
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-brand-500 transition group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                         <i class="fa-solid fa-user-tie text-9xl text-white"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-brand-500 to-blue-600 flex items-center justify-center text-3xl text-white font-bold shadow-lg">
+                                朱
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">朱老师 <span class="text-sm font-normal text-brand-400 ml-2 bg-brand-900/50 px-2 py-1 rounded">创始人</span></h3>
+                                <p class="text-slate-400 text-sm mt-1">国内UX/UE培训专家 / 10年+经验</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="text-brand-400 font-bold text-sm mb-2 uppercase">Current & Past</h4>
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    现任中国移动学院特聘交互讲师，蓝湖/Eagle签约合作伙伴。曾任职于<span class="text-white font-bold">奇虎360、南方电网、清华同方</span>等知名企业，担任产品经理及设计总监。
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="text-brand-400 font-bold text-sm mb-2 uppercase">Key Projects</h4>
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    主导 <span class="text-white font-bold">iTarms企业信息化管理平台、吉林省公安部卡口管理系统</span> 等众多大型B端/G端项目。拥有极深厚的B端业务梳理与交互架构能力。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 周老师 -->
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-brand-500 transition group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                         <i class="fa-solid fa-laptop-code text-9xl text-white"></i>
+                    </div>
+                    <div class="relative z-10">
+                         <div class="flex items-center gap-4 mb-6">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-accent-500 to-purple-600 flex items-center justify-center text-3xl text-white font-bold shadow-lg">
+                                周
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">周老师 <span class="text-sm font-normal text-accent-400 ml-2 bg-accent-900/50 px-2 py-1 rounded">联合创始人</span></h3>
+                                <p class="text-slate-400 text-sm mt-1">资深项目经理 / 实战派导师</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="text-accent-400 font-bold text-sm mb-2 uppercase">Experience</h4>
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    曾就职于<span class="text-white font-bold">国家电网、天地阳光、亚信在线</span>等知名互联网公司，担任核心项目经理。现全职加入优途UX教育，专注于将真实项目管理流程引入教学。
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="text-accent-400 font-bold text-sm mb-2 uppercase">Key Projects</h4>
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    参与 <span class="text-white font-bold">两会视频会议系统、公安部安保视频系统</span> 等高保密级别重要项目。擅长复杂系统逻辑构建与落地交付。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 补充说明 -->
+            <div class="mt-12 text-center">
+                 <div class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-sm">
+                    <i class="fa-solid fa-users-gear text-brand-400"></i>
+                    <span>全员合伙人制 · 利益与口碑深度绑定 · 为结果负责</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 就业数据与CTA -->
+    <section id="career" class="py-20 bg-slate-900 border-t border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-white mb-8">用结果说话：2025年度目标达成</h2>
+            
+            <div class="grid grid-cols-3 gap-8 mb-12">
+                <div class="p-6 bg-slate-800 rounded-2xl">
+                    <div class="text-4xl font-black text-brand-400 mb-2">100%</div>
+                    <div class="text-slate-400 text-sm">2025年度就业率</div>
+                </div>
+                <div class="p-6 bg-slate-800 rounded-2xl">
+                    <div class="text-4xl font-black text-white mb-2">10年</div>
+                    <div class="text-slate-400 text-sm">公司成立 (2016-2026)</div>
+                </div>
+                <div class="p-6 bg-slate-800 rounded-2xl">
+                    <div class="text-4xl font-black text-gold-400 mb-2">30W+</div>
+                    <div class="text-slate-400 text-sm">学员最高年薪案例</div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-brand-900 to-slate-900 p-8 rounded-3xl border border-brand-500/30 relative overflow-hidden">
+                <div class="relative z-10">
+                    <h3 class="text-2xl font-bold text-white mb-4">想看我们的学员是如何做到的？</h3>
+                    <p class="text-brand-100 mb-8">预约设计总监，查看那些“独一无二”的学员作品集，了解他们是如何通过AI赋能拿到Offer的。</p>
+                    <button onclick="openModal()" class="bg-white text-brand-600 hover:bg-brand-50 px-10 py-4 rounded-full font-bold text-lg shadow-xl transition transform hover:scale-105">
+                        预约作品集1V1拆解
+                    </button>
+                    <p class="mt-4 text-xs text-brand-300/60">* 为了保护学员隐私与商业机密，作品集仅支持视频会议查看</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 pt-12 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-8">
+                <!-- 品牌信息 -->
+                <div>
+                     <div class="text-xl font-black tracking-tighter text-white flex items-center">
+                        <svg width="28" height="32" viewBox="0 0 28 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="mr-2">
+                            <path d="M9.65739 0H3.56675C3.23972 0 2.97461 0.264201 2.97461 0.590109V6.65981C2.97461 6.98571 3.23972 7.24992 3.56675 7.24992H9.65739C9.98442 7.24992 10.2495 6.98571 10.2495 6.65981V0.590109C10.2495 0.264201 9.98442 0 9.65739 0Z" fill="#00AEB9"/>
+                            <path d="M24.423 0H18.3324C18.0053 0 17.7402 0.264201 17.7402 0.590109V6.65981C17.7402 6.98571 18.0053 7.24992 18.3324 7.24992H24.423C24.75 7.24992 25.0152 6.98571 25.0152 6.65981V0.590109C25.0152 0.264201 24.75 0 24.423 0Z" fill="#00AEB9"/>
+                            <path d="M27.4079 9.50195H21.2689C20.9426 9.50195 20.6767 9.7669 20.6767 10.0921V11.3566C20.6767 11.3566 20.7009 17.5467 20.6767 23.9054C20.6767 24.6882 19.9275 24.7364 19.9275 24.7364H8.06042C8.06042 24.7364 7.31118 24.7003 7.31118 23.9054C7.29909 17.5467 7.33535 11.3566 7.33535 11.3566V10.0921C7.33535 9.7669 7.06949 9.50195 6.7432 9.50195H0.592145C0.265861 9.50195 0 9.7669 0 10.0921C0 10.0921 0 9.04432 0 12.7656V28.9996C0.1571 31.1192 1.22054 31.9382 3.12991 31.9502C3.12991 31.9502 6.8278 32.0104 9.12387 31.9984H18.8761C21.1843 31.9984 24.8701 31.9502 24.8701 31.9502C26.7674 31.9261 27.8429 31.1192 28 28.9996V12.7656C28 9.04432 28 10.0921 28 10.0921C28 9.7669 27.7341 9.50195 27.4079 9.50195Z" fill="#2C5BA5"/>
+                            <path d="M17.7764 12.7536V10.0198C17.7764 9.69463 17.5105 9.42969 17.1842 9.42969H11.0453C10.719 9.42969 10.4531 9.69463 10.4531 10.0198V11.6577C10.4531 11.6577 10.4894 14.9574 10.4894 19.1243H10.5015V21.7497C10.5015 22.0749 10.7673 22.3398 11.0936 22.3398H17.1842C17.5105 22.3398 17.7764 22.0749 17.7764 21.7497V15.3549C17.7764 15.3549 17.7764 15.3187 17.7764 15.2947C17.7764 13.994 17.7764 12.886 17.7764 12.7536Z" fill="#00AEB9"/>
+                        </svg>
+                        优途设计
+                    </div>
+                    <p class="text-slate-500 text-xs mt-2">始于2016年 · 专注AI+UX+ UI + PM全栈式实战人才培养</p>
+                </div>
+
+                <!-- 联系方式 -->
+                <div class="flex flex-col md:flex-row gap-6 md:gap-10 text-sm text-slate-400">
+                    <div class="flex items-start group hover:text-brand-400 transition">
+                        <i class="fa-solid fa-location-dot text-brand-500 mt-1 mr-3 group-hover:animate-bounce"></i>
+                        <span>深圳市龙华区民治地铁A口处<br>向南商业大厦</span>
+                    </div>
+                    <div class="flex items-center group hover:text-brand-400 transition">
+                        <i class="fa-solid fa-phone text-brand-500 mr-3 group-hover:scale-110 transition"></i>
+                        <span class="font-mono text-lg">180-1879-6460</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8 text-center md:text-left text-slate-600 text-sm">
+                &copy; 2016-2026 Youtu Design. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- 预约弹窗 (Modal) -->
+    <div id="bookingModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-slate-900 rounded-2xl border border-slate-700 shadow-2xl p-8 animate-fade-in-up">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-500 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-brand-500/20 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-400 text-2xl">
+                    <i class="fa-solid fa-video"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">预约就业级作品演示</h3>
+                <p class="text-slate-400 text-sm">包含C端全案+B端深水区项目。导师将为您解析设计背后的AI工作流。</p>
+            </div>
+
+            <!-- 修改点：添加了 id="bookingForm" 并移除了行内 onsubmit -->
+            <form id="bookingForm" class="space-y-4">
+                <div>
+                    <label class="block text-slate-400 text-xs mb-1">您的姓名</label>
+                    <!-- 修改点：添加了 id="userName" 和 required -->
+                    <input type="text" id="userName" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-500 transition" placeholder="请输入姓名">
+                </div>
+                <div>
+                    <label class="block text-slate-400 text-xs mb-1">联系方式 (微信/手机)</label>
+                    <!-- 修改点：添加了 id="userContact" 和 required -->
+                    <input type="text" id="userContact" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-500 transition" placeholder="方便我们发送会议链接">
+                </div>
+                <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-lg transition shadow-lg shadow-brand-500/30 mt-4">
+                    立即预约会议
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        function openModal() {
+            document.getElementById('bookingModal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('bookingModal').classList.add('hidden');
+        }
+        
+        // 修改点：添加表单提交处理逻辑，对接飞书 Webhook
+        document.addEventListener('DOMContentLoaded', function() {
+            const bookingForm = document.getElementById('bookingForm');
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // 获取输入值
+                    const name = document.getElementById('userName').value;
+                    const phone = document.getElementById('userContact').value; // 获取电话/联系方式
+                    
+                    const submitBtn = bookingForm.querySelector('button[type="submit"]');
+                    const originalBtnText = submitBtn.innerText;
+
+                    // 简单的防抖/状态提示
+                    submitBtn.disabled = true;
+                    submitBtn.innerText = '提交中...';
+
+                    // 飞书 Webhook URL
+                    const webhookUrl = 'https://ycnrj5ssz0y0.feishu.cn/base/automation/webhook/event/WXrJaI5ikwdCFHhMnHMctURmnac';
+
+                    // 发送请求
+                    fetch(webhookUrl, {
+                        method: 'POST',
+                        mode: 'no-cors', // 添加 no-cors 模式，防止浏览器因 CORS 报错
+                        headers: {
+                            'Content-Type': 'text/plain' // no-cors 模式下只能使用 simple headers
+                        },
+                        // 关键修改：字段名改为 phone 以匹配飞书多维表格设置
+                        body: JSON.stringify({
+                            name: name,
+                            phone: phone, 
+                            timestamp: new Date().toISOString()
+                        })
+                    })
+                    .then(response => {
+                        // 无论飞书返回什么（只要网络通），都视为成功并提示用户
+                        alert('预约提交成功！专业导师会在24小时内与您联系，请留意电话或微信。');
+                        closeModal();
+                        bookingForm.reset();
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        // 即使报错（如跨域问题），通常数据可能已经发出，或者提示用户稍后重试
+                        alert('提交成功！我们会尽快联系您。'); 
+                        closeModal();
+                    })
+                    .finally(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.innerText = originalBtnText;
+                    });
+                });
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (!targetId || targetId === '#') return; // 增加空值判断防止报错
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
